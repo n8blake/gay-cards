@@ -1,65 +1,44 @@
-import Image from "next/image";
-
 export default function Home() {
+  const rainbowBands = [
+    "bg-red-500",
+    "bg-orange-400",
+    "bg-yellow-300",
+    "bg-green-500",
+    "bg-sky-500",
+    "bg-violet-600",
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="relative flex min-h-screen flex-1 items-center justify-center overflow-hidden bg-white px-6 py-12 text-slate-950 sm:px-10">
+      <div className="absolute inset-x-0 top-0 grid h-4 grid-cols-6">
+        {rainbowBands.map((band) => (
+          <div key={band} className={band} />
+        ))}
+      </div>
+
+      <div className="absolute -left-28 top-20 h-72 w-72 rounded-full border-[34px] border-red-500 sm:h-96 sm:w-96 sm:border-[44px]" />
+      <div className="absolute -left-20 top-28 h-56 w-56 rounded-full border-[34px] border-orange-400 sm:h-80 sm:w-80 sm:border-[44px]" />
+      <div className="absolute -left-12 top-36 h-40 w-40 rounded-full border-[34px] border-yellow-300 sm:h-64 sm:w-64 sm:border-[44px]" />
+      <div className="absolute -right-24 bottom-14 h-72 w-72 rounded-full border-[34px] border-green-500 sm:h-96 sm:w-96 sm:border-[44px]" />
+      <div className="absolute -right-16 bottom-24 h-56 w-56 rounded-full border-[34px] border-sky-500 sm:h-80 sm:w-80 sm:border-[44px]" />
+      <div className="absolute -right-8 bottom-32 h-40 w-40 rounded-full border-[34px] border-violet-600 sm:h-64 sm:w-64 sm:border-[44px]" />
+
+      <section className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+        <p className="mb-5 rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-bold uppercase tracking-[0.22em] text-slate-700 shadow-sm">
+          DC Pride 2026
+        </p>
+        <h1 className="text-7xl font-black uppercase leading-none tracking-normal text-slate-950 sm:text-8xl lg:text-9xl">
+          Gay Cards
+        </h1>
+        <div className="mt-8 grid h-5 w-full max-w-2xl grid-cols-6 overflow-hidden rounded-full shadow-lg shadow-slate-200/80">
+          {rainbowBands.map((band) => (
+            <div key={`line-${band}`} className={band} />
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <h2 className="mt-8 text-4xl font-extrabold uppercase leading-tight tracking-normal text-slate-900 sm:text-6xl">
+          DC Pride 2026
+        </h2>
+      </section>
+    </main>
   );
 }
